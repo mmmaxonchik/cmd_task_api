@@ -1,0 +1,29 @@
+services:
+  api:
+    build: ./task_api
+    ports:
+      - "8000:8000"
+    network_mode: "host"
+    environment:
+      - WEBSSH_IPv4=127.0.0.1
+      - WEBSSH_PORT=8888
+      - REDIS_IPv4=127.0.0.1
+      - REDIS_PORT=6379
+    depends_on:
+      redis:
+        condition: service_started
+      webssh:
+        condition: service_started
+
+  redis:
+    image: redis:8.2.0
+    ports:
+      - "6379:6379"
+    network_mode: "host"
+
+  webssh:
+    build: ./cmd_webssh
+    network_mode: "host"
+    command: [ "python3", "run.py", "--address=0.0.0.0", "--xsrf=false", "--policy=warning", "--port=8888", "--ws_url=127.0.0.1:8000" ]
+    ports:
+      - "8888:8888"
