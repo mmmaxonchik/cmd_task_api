@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSSH</title>
+    <link href="static/img/favicon.png" rel="icon" type="image/png">
+    <link href="static/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="static/css/xterm.min.css" rel="stylesheet" type="text/css"/>
+    <link href="static/css/fullscreen.min.css" rel="stylesheet" type="text/css"/>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        #terminal {
+            background-color: #000000;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        #status {
+            white-space: pre-line;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        #waiter {
+            display: none;
+            color: #ffffff;
+            font-size: 1.5em;
+            text-align: center;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+            color: #ffffff;
+        }
+        /* Error modal styles */
+        #errorModal .modal-content h2 {
+            margin-top: 0;
+            color: #ff4d4d;
+        }
+        #errorModal .modal-content button {
+            background-color: #ff4d4d;
+            border: none;
+            padding: 10px 20px;
+            color: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #errorModal .modal-content button:hover {
+            background-color: #cc0000;
+        }
+        /* Success modal styles */
+        #successModal .modal-content h2 {
+            margin-top: 0;
+            color: #4dff4d;
+        }
+        #successModal .modal-content button {
+            background-color: #4dff4d;
+            border: none;
+            padding: 10px 20px;
+            color: #000000;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #successModal .modal-content button:hover {
+            background-color: #00cc00;
+            color: #ffffff;
+        }
+       {% if font.family %}
+          @font-face {
+            font-family: '{{ font.family }}';
+            src: url('{{ font.url }}');
+          }
+          body {
+            font-family: '{{ font.family }}';
+          }
+      {% end %}
+    </style>
+</head>
+<body>
+<div id="waiter">Connecting...</div>
+<div class="container">
+    <div id="status"></div>
+    <div id="terminal"></div>
+</div>
+
+<div id="errorModal" class="modal">
+    <div class="modal-content">
+        <h2>Connection Error</h2>
+        <p id="errorMessage"></p>
+    </div>
+</div>
+
+<div id="successModal" class="modal" style="display: none">
+    <div class="modal-content">
+        <h2>Success</h2>
+        <p id="successMessage"></p>
+    </div>
+</div>
+
+<script src="static/js/jquery.min.js"></script>
+<script src="static/js/popper.min.js"></script>
+<script src="static/js/bootstrap.min.js"></script>
+<script src="static/js/xterm.min.js"></script>
+<script src="static/js/xterm-addon-fit.min.js"></script>
+<script>
+    const wsUrl = "{{ ws_url }}";
+
+</script>
+<script src="static/js/main.js"></script>
+</body>
+</html>
